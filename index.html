@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySpace Modern | Aesthetic Social Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animated Glow Buttons */
+        .glow-btn {
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid #39ff14;
+            color: #39ff14;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glow-btn:hover {
+            background: rgba(57, 255, 20, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.5);
+        }
+
+        @keyframes gradient-animation {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Dynamic Theme Support via Hue Rotation */
+        :root {
+            --theme-hue: 0deg;
+        }
+
+        body {
+            filter: hue-rotate(var(--theme-hue));
+            transition: filter 0.5s ease;
+        }
+
+        /* Counteract hue rotation on images so avatars stay normal */
+        img,
+        i,
+        .avatar-fix {
+            filter: hue-rotate(calc(var(--theme-hue) * -1));
+            transition: filter 0.5s ease;
+        }
+
+        /* Revolving Border Animation for Searchbar */
+        @keyframes revolve {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .revolving-border {
+            position: relative;
+            border-radius: 9999px;
+            overflow: hidden;
+            padding: 2px;
+            z-index: 1;
+        }
+
+        .revolving-border::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            /* A single crisp continuous line moving along the edge */
+            background: conic-gradient(from 0deg,
+                    transparent 0deg,
+                    transparent 340deg,
+                    #39ff14 345deg,
+                    #39ff14 355deg,
+                    transparent 360deg);
+            animation: revolve 3s linear infinite;
+            z-index: -1;
+            /* Give it a slight glow */
+            filter: drop-shadow(0 0 5px #39ff14);
+        }
+    </style>
+</head>
+
+<body class="bg-[#0a0a0a] text-white antialiased min-h-screen relative overflow-x-hidden">
+
+    <nav class="glass sticky top-0 z-50 p-4 border-b border-green-500/20">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" onclick="switchTab('discover')" class="hover:opacity-80 transition cursor-pointer">
+                <h1 class="text-3xl font-black tracking-tighter italic">myspace<span class="text-[#39ff14]">.</span>
+                </h1>
+            </a>
+
+            <div class="space-x-4 hidden md:flex font-medium text-sm uppercase tracking-wider items-center">
+
+                <!-- Theme Picker Dropdown -->
+                <div class="relative group mr-2">
+                    <button
+                        class="text-gray-400 hover:text-[#39ff14] transition flex items-center gap-2 pt-2 px-2 pb-2 font-mono"><i
+                            class="fas fa-palette"></i></button>
+                    <div
+                        class="absolute top-full mt-2 -left-4 hidden group-hover:flex bg-[#111] border border-[#39ff14]/30 p-3 rounded-2xl gap-2 z-[100] shadow-[0_0_20px_rgba(57,255,20,0.3)] backdrop-blur-md">
+                        <button onclick="changeTheme(0)"
+                            class="w-6 h-6 rounded-full bg-[#39ff14] border border-white/20 shadow-[0_0_10px_#39ff14] hover:scale-110 transition"></button>
+                        <button onclick="changeTheme(210)"
+                            class="w-6 h-6 rounded-full bg-[#ff1493] border border-white/20 shadow-[0_0_10px_#ff1493] hover:scale-110 transition"></button>
+                        <button onclick="changeTheme(120)"
+                            class="w-6 h-6 rounded-full bg-[#00ffff] border border-white/20 shadow-[0_0_10px_#00ffff] hover:scale-110 transition"></button>
+                        <button onclick="changeTheme(165)"
+                            class="w-6 h-6 rounded-full bg-[#bf00ff] border border-white/20 shadow-[0_0_10px_#bf00ff] hover:scale-110 transition"></button>
+                        <button onclick="changeTheme(-60)"
+                            class="w-6 h-6 rounded-full bg-[#ffff00] border border-white/20 shadow-[0_0_10px_#ffff00] hover:scale-110 transition"></button>
+                        <button onclick="changeTheme(-120)"
+                            class="w-6 h-6 rounded-full bg-[#ff3c3c] border border-white/20 shadow-[0_0_10px_#ff3c3c] hover:scale-110 transition"></button>
+                    </div>
+                </div>
+
+                <a href="#" onclick="switchTab('discover')"
+                    class="tab-link px-4 py-2 rounded-full border border-[#39ff14]/50 text-[#39ff14] hover:bg-[#39ff14]/10 transition font-mono"
+                    data-tab="discover">Discover</a>
+                <a href="#" onclick="switchTab('community')"
+                    class="tab-link px-4 py-2 rounded-full border border-[#39ff14]/50 text-gray-400 hover:text-[#39ff14] hover:bg-[#39ff14]/10 transition font-mono"
+                    data-tab="community">Community</a>
+                <a href="#" onclick="switchTab('profile')"
+                    class="tab-link px-4 py-2 rounded-full border border-[#39ff14]/50 text-gray-400 hover:text-[#39ff14] hover:bg-[#39ff14]/10 transition font-mono"
+                    data-tab="profile">Profile</a>
+                <a href="#" onclick="switchTab('signin')"
+                    class="tab-link px-4 py-2 rounded-full border border-[#39ff14]/50 text-gray-400 hover:text-[#39ff14] hover:bg-[#39ff14]/10 transition font-mono"
+                    data-tab="signin">Sign In</a>
+            </div>
+
+            <button onclick="toggleMenu()" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden flex flex-col space-y-4 pt-4 pb-2 text-center md:hidden">
+            <a href="#" onclick="switchTab('discover'); toggleMenu()" class="mobile-tab-link text-white"
+                data-tab="discover">Discover</a>
+            <a href="#" onclick="switchTab('community'); toggleMenu()"
+                class="mobile-tab-link text-gray-300 hover:text-white" data-tab="community">Community</a>
+            <a href="#" onclick="switchTab('profile'); toggleMenu()"
+                class="mobile-tab-link text-gray-300 hover:text-white" data-tab="profile">Profile</a>
+            <a href="#" onclick="switchTab('signin'); toggleMenu()"
+                class="mobile-tab-link text-gray-300 hover:text-white" data-tab="signin">Sign In</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="relative z-10">
+        <!-- Discover Tab -->
+        <div id="tab-discover" class="tab-section relative">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[#39ff14]/10 blur-[120px] rounded-full z-0 pointer-events-none">
+            </div>
+            <header class="relative pt-32 pb-20 px-4">
+                <div class="relative max-w-5xl mx-auto text-center z-10">
+                    <span
+                        class="inline-block py-1 px-3 rounded-full bg-[#39ff14]/10 border border-[#39ff14]/30 text-xs font-bold tracking-widest uppercase mb-6 text-[#39ff14]">Version
+                        2.0 is Live</span>
+
+                    <!-- Search Bar Moved Up with Revolving Green Glow -->
+                    <div class="relative max-w-2xl mx-auto z-20 mb-12">
+                        <div class="revolving-border drop-shadow-[0_0_15px_rgb(var(--color-neon)/0.3)]">
+                            <div class="relative bg-[#0a0a0a] rounded-full">
+                                <div class="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
+                                    <i class="fas fa-search text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]"></i>
+                                </div>
+                                <!-- Uses id placeholder-anim to bypass standard placeholder styling so we can script opacity if needed, but standard works too -->
+                                <input type="text" id="artist-search" onkeyup="filterArtists()"
+                                    placeholder="Search trending artists or genres..."
+                                    class="w-full bg-[#111]/80 rounded-full py-5 pl-14 pr-6 text-white text-lg focus:outline-none focus:ring-1 focus:ring-[rgb(var(--color-neon))] transition backdrop-blur-md placeholder:text-gray-500 placeholder:font-mono">
+                            </div>
+                        </div>
+                    </div>
+                    <h2
+                        class="text-7xl md:text-9xl font-black mb-6 tracking-tighter leading-none text-white drop-shadow-[0_0_15px_rgba(57,255,20,0.5)]">
+                        MYSPACE.
+                    </h2>
+                    <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                        The internet's favorite home for music is back. Connect with artists and fans in a space
+                        designed for
+                        the next generation.
+                    </p>
+                    <div class="flex flex-col md:flex-row justify-center gap-4">
+                        <button onclick="switchTab('profile')"
+                            class="glow-btn px-10 py-5 rounded-full font-black text-lg">CREATE PROFILE</button>
+                        <button onclick="switchTab('community')"
+                            class="bg-white/5 border border-white/10 backdrop-blur-md px-10 py-5 rounded-full font-black text-lg hover:bg-white/10 transition">EXPLORE
+                            CHARTS</button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="py-16 px-4">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                        <div>
+                            <h3 id="discover-section-title" class="text-4xl font-black italic mb-2 text-white">TRENDING
+                                ARTISTS</h3>
+                            <div class="h-1.5 w-20 bg-[#39ff14] shadow-[0_0_10px_rgba(57,255,20,0.8)]"></div>
+                        </div>
+                        <p id="discover-section-subtitle" class="text-gray-500 font-medium">Spotlight on the Global Top
+                            12</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="artists-grid">
+                        <!-- Artists dynamically injected by JS -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Community Tab -->
+        <div id="tab-community" class="tab-section hidden relative pt-20 pb-20 px-4">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[#39ff14]/10 blur-[120px] rounded-full z-0 pointer-events-none">
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                    <div>
+                        <h3 class="text-4xl font-black italic mb-2">COMMUNITY FEED</h3>
+                        <div class="h-1.5 w-20 bg-[#39ff14] shadow-[0_0_10px_rgba(57,255,20,0.8)]"></div>
+                    </div>
+                    <p class="text-gray-500 font-medium font-mono text-sm max-w-xs text-right">Monitoring real-time
+                        network activity. Receiving transmissions...</p>
+                </div>
+
+                <div id="community-feed-container">
+                    <!-- Static initial post to anchor the feed -->
+                    <div
+                        class="glass border-[#39ff14]/20 p-8 rounded-3xl mb-8 hover:border-[#39ff14]/50 transition duration-300">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full border-2 border-[#39ff14] shrink-0 overflow-hidden text-center bg-[#222]">
+                                <i class="fas fa-satellite-dish text-xl mt-3 text-[#39ff14]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-[#39ff14]">SYSTEM_ADMIN</h4>
+                                <span class="text-xs text-gray-400">Just now</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 font-mono">Welcome to the MySpace Modern community network. This feed
+                            will continuously auto-update with incoming decentralized social data. 🟢</p>
+                        <div class="mt-4 flex gap-4 text-sm text-[#39ff14]/60">
+                            <button class="hover:text-[#39ff14] transition"><i
+                                    class="fas fa-heart mr-2"></i>99+</button>
+                            <button class="hover:text-[#39ff14] transition"><i
+                                    class="fas fa-share mr-2"></i>Share</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Profile Tab (Personal) -->
+        <div id="tab-profile" class="tab-section hidden relative pt-20 pb-20 px-4">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[#39ff14]/10 blur-[120px] rounded-full z-0 pointer-events-none">
+            </div>
+            <div
+                class="max-w-4xl mx-auto text-center relative z-10 glass border border-[#39ff14]/30 p-10 rounded-3xl mt-10">
+                <div
+                    class="w-40 h-40 mx-auto rounded-full border-4 border-[#39ff14] shadow-[0_0_20px_rgba(57,255,20,0.6)] p-1 mb-6 -mt-32 bg-[#0a0a0a]">
+                    <img id="main-profile-avatar"
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400"
+                        alt="Profile" class="w-full h-full rounded-full object-cover">
+                </div>
+                <h2 id="profile-name" class="text-5xl font-black mb-2 drop-shadow-[0_0_10px_rgba(57,255,20,0.4)]">Alex
+                    Dreamer</h2>
+                <p id="profile-bio" class="text-xl text-[#39ff14] mb-8 font-mono">Creative Director & Music Enthusiast
+                </p>
+
+                <div class="flex justify-center gap-8 mb-10 border-y border-[#39ff14]/20 py-6">
+                    <div>
+                        <span
+                            class="block text-3xl font-bold text-white drop-shadow-[0_0_8px_rgba(57,255,20,0.8)]">1.2k</span>
+                        <span class="text-sm text-[#39ff14] uppercase tracking-widest">Followers</span>
+                    </div>
+                    <div>
+                        <span
+                            class="block text-3xl font-bold text-white drop-shadow-[0_0_8px_rgba(57,255,20,0.8)]">845</span>
+                        <span class="text-sm text-[#39ff14] uppercase tracking-widest">Following</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <button onclick="openEditProfile()" class="glow-btn px-10 py-4 rounded-full font-bold text-lg">Edit
+                        Profile</button>
+                    <button onclick="shareProfile()"
+                        class="bg-white/5 border border-white/10 px-10 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition">Share</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Artist Profile View Tab -->
+        <div id="tab-artist" class="tab-section hidden relative pt-10 pb-20 px-4">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[#39ff14]/10 blur-[120px] rounded-full z-0 pointer-events-none">
+            </div>
+
+            <div class="max-w-5xl mx-auto relative z-10">
+                <!-- Back Button -->
+                <button onclick="switchTab('discover')"
+                    class="mb-8 text-gray-400 hover:text-[#39ff14] transition font-bold flex items-center gap-2 group">
+                    <i class="fas fa-arrow-left group-hover:-translate-x-1 transition transform duration-300"></i> Back
+                    to Discover
+                </button>
+
+                <!-- Header -->
+                <div class="glass border border-[#39ff14]/30 p-10 rounded-3xl mt-10 md:flex items-center gap-10">
+                    <div
+                        class="w-56 h-56 mx-auto md:mx-0 rounded-full shrink-0 border-4 border-[#39ff14] shadow-[0_0_20px_rgba(57,255,20,0.6)] p-1 bg-[#0a0a0a] md:-mt-24">
+                        <img id="artist-profile-avatar" src="" alt="Artist"
+                            class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <div class="text-center md:text-left mt-8 md:mt-0 flex-1">
+                        <span id="artist-profile-genre"
+                            class="inline-block py-1 px-3 rounded-full bg-[#39ff14]/10 border border-[#39ff14]/30 text-xs font-bold tracking-widest uppercase mb-4 text-[#39ff14]">Genre</span>
+                        <h2 id="artist-profile-name"
+                            class="text-5xl md:text-7xl font-black mb-4 drop-shadow-[0_0_10px_rgba(57,255,20,0.4)] tracking-tighter">
+                            Artist Name</h2>
+                        <div class="flex flex-col md:flex-row gap-4 mt-6 justify-center md:justify-start">
+                            <button class="glow-btn px-8 py-3 rounded-full font-bold">Follow</button>
+                            <button
+                                class="bg-white/5 border border-white/10 px-8 py-3 rounded-full font-bold hover:bg-white/10 transition">Play
+                                Station</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio & Message Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                    <!-- Bio -->
+                    <div class="glass border border-white/10 p-8 rounded-3xl">
+                        <h3 class="text-2xl font-black italic mb-2 text-white"><i
+                                class="fas fa-book-open text-[#39ff14] mr-3"></i>THE <span
+                                class="text-[#39ff14]">PAST.</span></h3>
+                        <div class="h-1 w-12 bg-[#39ff14] mb-6"></div>
+                        <p id="artist-profile-bio" class="text-gray-300 leading-relaxed font-mono text-sm"></p>
+                    </div>
+
+                    <!-- Listener Message -->
+                    <div
+                        class="glass border border-[#39ff14]/50 p-8 rounded-3xl shadow-[0_0_15px_rgba(57,255,20,0.1)] relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 text-9xl text-[#39ff14]/10 font-serif opacity-50"><i
+                                class="fas fa-quote-right"></i></div>
+                        <h3 class="text-2xl font-black italic mb-2 text-white relative z-10"><i
+                                class="fas fa-comment-dots text-[#39ff14] mr-3"></i>TRANSMISSION.</h3>
+                        <div class="h-1 w-12 bg-[#39ff14] mb-6 relative z-10"></div>
+                        <p id="artist-profile-message"
+                            class="text-xl text-[#39ff14] leading-relaxed italic relative z-10 font-semibold drop-shadow-[0_0_5px_rgba(57,255,20,0.5)]">
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Top Songs Grid -->
+                <div class="mt-8">
+                    <h3 class="text-3xl font-black italic mb-2 text-white ml-2">DATA ARCHIVE <span
+                            class="text-gray-500 font-mono text-sm not-italic ml-2">(TOP TRACKS)</span></h3>
+                    <div class="h-1 w-20 bg-[#39ff14] mb-8 ml-2"></div>
+                    <div id="artist-profile-tracks" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign In Tab -->
+        <div id="tab-signin" class="tab-section hidden relative pt-32 pb-20 px-4">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[#39ff14]/10 blur-[120px] rounded-full z-0 pointer-events-none">
+            </div>
+            <div class="max-w-md mx-auto glass border border-[#39ff14]/30 p-10 rounded-3xl relative z-10">
+                <h2 class="text-4xl font-black italic mb-8 text-center text-white">Welcome <br><span
+                        class="text-[#39ff14] drop-shadow-[0_0_8px_rgba(57,255,20,0.6)]">Back.</span></h2>
+                <form class="space-y-6" onsubmit="event.preventDefault(); switchTab('profile');">
+                    <div>
+                        <label class="block text-sm font-medium text-[#39ff14] mb-2 font-mono">Email or Username</label>
+                        <input type="text"
+                            class="w-full bg-[#111] border border-[#39ff14]/30 rounded-xl px-4 py-3 text-[#39ff14] focus:outline-none focus:border-[#39ff14] focus:shadow-[0_0_15px_rgba(57,255,20,0.3)] transition font-mono"
+                            placeholder="Enter your email">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[#39ff14] mb-2 font-mono">Password</label>
+                        <input type="password"
+                            class="w-full bg-[#111] border border-[#39ff14]/30 rounded-xl px-4 py-3 text-[#39ff14] focus:outline-none focus:border-[#39ff14] focus:shadow-[0_0_15px_rgba(57,255,20,0.3)] transition font-mono"
+                            placeholder="Enter your password">
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <label class="flex items-center text-gray-400">
+                            <input type="checkbox"
+                                class="mr-2 rounded bg-[#111] border-[#39ff14]/50 form-checkbox text-[#39ff14] focus:ring-[#39ff14] focus:ring-offset-gray-900">
+                            Remember me
+                        </label>
+                        <a href="#" class="text-[#39ff14] hover:text-white transition">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="w-full glow-btn py-4 rounded-xl font-bold text-lg mt-4">SIGN
+                        IN</button>
+                </form>
+                <p class="text-center mt-8 text-gray-400 text-sm">Don't have an account? <a href="#"
+                        onclick="switchTab('profile')"
+                        class="text-[#39ff14] hover:text-white transition border-b border-[#39ff14]">Sign up</a></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+        <div
+            class="glass border border-[#39ff14]/50 max-w-lg w-full rounded-3xl p-8 relative shadow-[0_0_50px_rgba(57,255,20,0.15)]">
+            <button onclick="closeEditProfile()"
+                class="absolute top-6 right-6 text-gray-400 hover:text-[#39ff14] transition">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <h3 class="text-2xl font-black italic mb-6 text-white">Edit <span class="text-[#39ff14]">Profile.</span>
+            </h3>
+
+            <form id="edit-profile-form" class="space-y-4" onsubmit="event.preventDefault(); saveProfile();">
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="w-20 h-20 rounded-full border-2 border-[#39ff14] p-1 shadow-[0_0_15px_rgba(57,255,20,0.4)]">
+                        <img id="edit-avatar-preview"
+                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400"
+                            alt="Profile" class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <input type="file" id="avatar-input" accept="image/*" class="hidden"
+                        onchange="previewAvatar(event)">
+                    <button type="button" onclick="document.getElementById('avatar-input').click()"
+                        class="px-4 py-2 rounded-xl border border-[#39ff14]/50 text-[#39ff14] hover:bg-[#39ff14]/10 text-sm font-bold transition">Change
+                        Avatar</button>
+                </div>
+
+                <div>
+                    <label
+                        class="block text-xs font-bold text-[#39ff14] uppercase tracking-wider mb-2 font-mono">Display
+                        Name</label>
+                    <input type="text" id="edit-name"
+                        class="w-full bg-[#111] border border-[#39ff14]/30 rounded-xl px-4 py-3 text-[#39ff14] focus:outline-none focus:border-[#39ff14] focus:shadow-[0_0_15px_rgba(57,255,20,0.3)] transition font-mono">
+                </div>
+
+                <div>
+                    <label
+                        class="block text-xs font-bold text-[#39ff14] uppercase tracking-wider mb-2 font-mono">Bio</label>
+                    <textarea id="edit-bio" rows="3"
+                        class="w-full bg-[#111] border border-[#39ff14]/30 rounded-xl px-4 py-3 text-[#39ff14] focus:outline-none focus:border-[#39ff14] focus:shadow-[0_0_15px_rgba(57,255,20,0.3)] transition resize-none font-mono"></textarea>
+                </div>
+
+                <div class="pt-4 flex justify-end gap-3">
+                    <button type="button" onclick="closeEditProfile()"
+                        class="px-6 py-3 rounded-xl font-bold bg-[#111] border border-[#39ff14]/30 text-white hover:border-[#39ff14] transition">Cancel</button>
+                    <button type="submit" class="glow-btn px-6 py-3 rounded-xl font-bold">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Music Player Bottom Bar -->
+    <div
+        class="fixed bottom-0 left-0 right-0 glass border-t border-[#39ff14]/30 py-4 px-6 z-[100] flex justify-between items-center bg-[#0a0a0a]/80 backdrop-blur-xl">
+        <div class="flex items-center gap-4">
+            <div id="music-pulse" class="w-3 h-3 rounded-full bg-[#39ff14] shadow-[0_0_10px_#39ff14]"></div>
+            <div>
+                <p id="current-track-name" class="font-bold text-sm">System Initialize</p>
+                <p class="text-xs text-[#39ff14] font-mono">Cyber Matrix .mp3</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <button onclick="toggleMute()" id="mute-btn" class="text-white hover:text-[#39ff14] transition"><i
+                    class="fas fa-volume-up"></i></button>
+            <div class="flex items-center gap-2">
+                <button onclick="changeVolume(-0.1)" class="text-xs text-gray-400 hover:text-[#39ff14]"><i
+                        class="fas fa-minus"></i></button>
+                <div class="w-24 h-1 bg-[#222] rounded-full overflow-hidden">
+                    <div id="volume-bar" class="h-full bg-[#39ff14] w-[50%]"></div>
+                </div>
+                <button onclick="changeVolume(0.1)" class="text-xs text-gray-400 hover:text-[#39ff14]"><i
+                        class="fas fa-plus"></i></button>
+            </div>
+            <button onclick="nextTrack()"
+                class="text-xl text-white hover:text-[#39ff14] transition shadow-[0_0_10px_rgba(57,255,20,0.2)]"><i
+                    class="fas fa-step-forward"></i></button>
+        </div>
+    </div>
+
+    <!-- Canvas for Matrix Background -->
+    <canvas id="bg-canvas" class="absolute top-0 left-0 w-full h-full z-0 pointer-events-none opacity-40"></canvas>
+    <!-- Canvas for Audio Visualizer Background -->
+    <canvas id="visualizer-canvas" class="fixed inset-0 z-0 pointer-events-none opacity-40"></canvas>
+
+    <footer class="pt-20 pb-32 border-t border-[#39ff14]/20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl font-black italic mb-8">myspace<span class="text-[#39ff14]">.</span></h1>
+            <div class="flex justify-center space-x-8 text-2xl mb-10 text-[#39ff14]/70">
+                <a href="#" class="hover:text-[#39ff14] hover:drop-shadow-[0_0_5px_#39ff14] transition"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-[#39ff14] hover:drop-shadow-[0_0_5px_#39ff14] transition"><i
+                        class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-[#39ff14] hover:drop-shadow-[0_0_5px_#39ff14] transition"><i
+                        class="fab fa-youtube"></i></a>
+            </div>
+            <p class="text-gray-500 font-mono text-xs">© 2026 MySpace Modern. Rebuilt for the Future.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-section').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            // Show the selected tab
+            const targetTab = document.getElementById('tab-' + tabId);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+            }
+
+            // Update desktop nav styling
+            document.querySelectorAll('.tab-link').forEach(link => {
+                if (link.dataset.tab === tabId) {
+                    link.classList.add('text-[#39ff14]', 'bg-[#39ff14]/10');
+                    link.classList.remove('text-gray-400');
+                } else {
+                    link.classList.add('text-gray-400');
+                    link.classList.remove('text-[#39ff14]', 'bg-[#39ff14]/10');
+                }
+            });
+
+            // Update mobile nav styling
+            document.querySelectorAll('.mobile-tab-link').forEach(link => {
+                if (link.dataset.tab === tabId) {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-gray-300');
+                } else {
+                    link.classList.add('text-gray-300');
+                    link.classList.remove('text-white');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Profile Functions
+        function openEditProfile() {
+            const modal = document.getElementById('edit-profile-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Populate current values
+            document.getElementById('edit-name').value = document.getElementById('profile-name').innerText;
+            document.getElementById('edit-bio').value = document.getElementById('profile-bio').innerText;
+
+            // Prevent body scrolling
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEditProfile() {
+            const modal = document.getElementById('edit-profile-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            // Restore body scrolling
+            document.body.style.overflow = 'auto';
+        }
+
+        function saveProfile() {
+            // Update profile with new values
+            const newName = document.getElementById('edit-name').value;
+            const newBio = document.getElementById('edit-bio').value;
+
+            document.getElementById('profile-name').innerText = newName;
+            document.getElementById('profile-bio').innerText = newBio;
+
+            closeEditProfile();
+
+            showToast('Profile updated successfully!');
+        }
+
+        function previewAvatar(event) {
+            const input = event.target;
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    // Update preview 
+                    document.getElementById('edit-avatar-preview').src = e.target.result;
+                    // Automatically update main profile instantly for a snappy feel
+                    document.getElementById('main-profile-avatar').src = e.target.result;
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        const allArtists = [
+            {
+                name: "Neon Circuit",
+                genre: "Electronic / House",
+                img: "https://images.unsplash.com/photo-1493225255756-d9584f8606e9?auto=format&fit=crop&w=800",
+                trending: true,
+                theme: "blue",
+                bio: "Formed in the underground cyber-clubs of Neo-Berlin, Neon Circuit blends heavy analog synthlines with pulsating future-house rhythms.",
+                message: "To all the midnight riders on the grid: keep the energy alive. New album dropping next moon.",
+                songs: ["Neon Overdrive", "Cybernetic Pulse", "Midnight Grid Run"]
+            },
+            {
+                name: "Luna Vibe",
+                genre: "Indie / Soul",
+                img: "https://images.unsplash.com/photo-1520127877998-122c33e8eb38?auto=format&fit=crop&w=800",
+                trending: true,
+                theme: "purple",
+                bio: "An ethereal voice drifting through the digital noise. Luna Vibe writes acoustic ballads layered over atmospheric lofi beats.",
+                message: "Thank you for listening in the quiet hours. You are not alone.",
+                songs: ["Starlight Echoes", "Velvet Dreams", "Moon Glow"]
+            },
+            {
+                name: "Lyricist Pro",
+                genre: "Hip Hop / Rap",
+                img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800",
+                trending: true,
+                theme: "pink",
+                bio: "Spitting reality over heavy 808s. Lyricist Pro brings old-school lyrical complexity to the modern wave.",
+                message: "Keep grinding, keep pushing. We making history out here.",
+                songs: ["Concrete Jungle", "Hustle Hard", "Top Tier"]
+            },
+            {
+                name: "Echo Valley",
+                genre: "Alternative / Rock",
+                img: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800",
+                trending: false,
+                theme: "blue",
+                bio: "A four-piece band pushing the boundaries of alternative rock by infusing cinematic soundscapes.",
+                message: "Rock isn't dead, it just evolved. Catch us on the virtual tour.",
+                songs: ["Distorted Reality", "Silent Scream", "Fading Shadows"]
+            },
+            {
+                name: "DJ Spark",
+                genre: "EDM / Dubstep",
+                img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800",
+                trending: false,
+                theme: "purple",
+                bio: "The master of the drop. DJ Spark has been headlining mainstages across the metaverse.",
+                message: "Prepare the bass cannons. Let's break the simulation together.",
+                songs: ["Bass Cannon", "Spark Ignition", "Wobble Theory"]
+            },
+            {
+                name: "Vibe Tribe",
+                genre: "R&B / Pop",
+                img: "https://images.unsplash.com/photo-1470229722913-7c090be5f526?auto=format&fit=crop&w=800",
+                trending: false,
+                theme: "pink",
+                bio: "A collective of vocalists harmonizing smooth R&B with upbeat pop production.",
+                message: "Sending love and good energy to the entire tribe!",
+                songs: ["Smooth Operator", "Pop Anthem", "Late Night Calls"]
+            },
+            {
+                name: "The Mavericks",
+                genre: "Country / Folk",
+                img: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800",
+                trending: false,
+                theme: "blue",
+                bio: "Bringing the dirt roads to the digital highway. Storytellers weaving acoustic tales.",
+                message: "Grab a drink, pull up a chair. Stories of the old world.",
+                songs: ["Dusty Trails", "Whiskey Lullaby", "Sunset Rider"]
+            },
+            {
+                name: "Jazz Cats",
+                genre: "Jazz / Blues",
+                img: "https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=800",
+                trending: false,
+                theme: "purple",
+                bio: "Improvisational geniuses. A trio known for unrepeatable live lounge sessions.",
+                message: "It's about the notes we don't play. Stay smooth.",
+                songs: ["Midnight Sax", "Blue Rhythm", "Lounge Groove"]
+            },
+            {
+                name: "Sonic Waves",
+                genre: "Synthwave",
+                img: "https://images.unsplash.com/photo-1614149162883-504ce4d13909?auto=format&fit=crop&w=800",
+                trending: false,
+                theme: "pink",
+                bio: "Riding the nostalgia wave. 80s aesthetics powered by modern processors.",
+                message: "Hop in the Testarossa. We're chasing the retro sun.",
+                songs: ["Outrun", "Neon Highway", "VHS Dreams"]
+            },
+            {
+                name: "Classical Minds",
+                genre: "Classical",
+                img: "https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800",
+                trending: false,
+                theme: "blue",
+                bio: "A full orchestra performing timeless pieces in high-fidelity spatial audio.",
+                message: "Elegance outlives technology. Enjoy the symphony.",
+                songs: ["Symphony No. 9", "Moonlight Sonata (Remastered)", "Ode to Joy"]
+            },
+            {
+                name: "Metal Core",
+                genre: "Heavy Metal",
+                img: "https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?auto=format&fit=crop&w=800",
+                trending: false,
+                theme: "purple",
+                bio: "Aggressive riffs and blistering solos. The heaviest band currently on the network.",
+                message: "Open this pit up! See you in the mosh.",
+                songs: ["Iron Will", "Scream of the Void", "Shredded Steel"]
+            },
+            {
+                name: "Reggae Roots",
+                genre: "Reggae",
+                img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800",
+                trending: false,
+                theme: "pink",
+                bio: "Spreading positive vibrations through deep basslines and rhythmic skanks.",
+                message: "One love to everyone tuning in around the globe.",
+                songs: ["Positive Vibes", "Dub Rhythm", "Island Breeze"]
+            }
+        ];
+
+        function viewArtistProfile(artistName) {
+            // Find artist by name in real or generated list
+            let artist = allArtists.find(a => a.name === artistName);
+
+            if (!artist) {
+                // If they are a dynamically generated infinite-scroll artist, piece together placeholder data
+                artist = {
+                    name: artistName,
+                    genre: "Dynamic Generation",
+                    img: `https://picsum.photos/seed/${encodeURIComponent(artistName)}/800/800`,
+                    bio: "This is a dynamically generated artist surfacing through the infinite algorithm. Their data is still downloading from the mainframe...",
+                    message: "Signal acquired. Transmission incoming... Stay tuned.",
+                    songs: ["Track 1 Unknown", "Track 2 Unknown", "Classified Protocol"]
+                }
+            }
+
+            // Populate DOM
+            document.getElementById('artist-profile-name').innerText = artist.name;
+            document.getElementById('artist-profile-genre').innerText = artist.genre;
+            document.getElementById('artist-profile-avatar').src = artist.img;
+            document.getElementById('artist-profile-bio').innerText = artist.bio;
+            document.getElementById('artist-profile-message').innerText = artist.message;
+
+            // Render Tracks
+            const trackGrid = document.getElementById('artist-profile-tracks');
+            trackGrid.innerHTML = '';
+
+            artist.songs.forEach((song, idx) => {
+                const trackEl = document.createElement('div');
+                trackEl.className = "flex items-center justify-between p-4 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/10 transition cursor-pointer group";
+                trackEl.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <span class="text-gray-500 font-mono text-sm w-4">${idx + 1}</span>
+                        <div>
+                            <p class="font-bold text-white group-hover:text-[#39ff14] transition">${song}</p>
+                            <p class="text-xs text-gray-500 font-mono">2:${Math.floor(Math.random() * 40) + 10} - ${artist.name}</p>
+                        </div>
+                    </div>
+                    <button class="text-gray-400 group-hover:text-white transition"><i class="fas fa-play"></i></button>
+                `;
+                trackGrid.appendChild(trackEl);
+            });
+
+            // Switch to artist tab
+            switchTab('artist');
+        }
+
+        function renderArtists(artistsToRender) {
+            const grid = document.getElementById('artists-grid');
+            grid.innerHTML = '';
+
+            if (artistsToRender.length === 0) {
+                grid.innerHTML = '<div class="col-span-1 md:col-span-3 text-center py-20 text-gray-500 text-lg">No artists or genres found matching your search.</div>';
+                return;
+            }
+
+            artistsToRender.forEach(artist => {
+                const card = document.createElement('div');
+                card.className = `artist-card glass group rounded-3xl overflow-hidden hover:border-${artist.theme}-500/50 transition-all duration-500`;
+
+                let nameParts = artist.name.split(' ');
+                let formattedName = nameParts.length > 1 ? `${nameParts[0]} <br>${nameParts.slice(1).join(' ')}` : artist.name;
+
+                card.innerHTML = `
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="${artist.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent opacity-60"></div>
+                    </div>
+                    <div class="p-8 relative -mt-12">
+                        <span class="text-${artist.theme}-400 text-xs font-black uppercase tracking-widest">${artist.genre}</span>
+                        <h4 class="text-3xl font-bold mt-2 leading-tight">${formattedName}</h4>
+                        <button onclick="viewArtistProfile('${artist.name}')" class="mt-6 w-full py-3 rounded-xl bg-white/5 border border-white/10 font-bold hover:bg-white hover:text-black transition">View Profile</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Initialize grid on load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderArtists(allArtists);
+            initVisualizerAndMatrix();
+
+            // Start Infinite Community Feed (10 posts per minute = 1 post every 6,000ms = 6s)
+            setInterval(generateCommunityPost, 6000);
+
+            // Start Animated Placeholder searchbar
+            initAnimatedPlaceholder();
+        });
+
+        // --- Animated Search Placeholder ---
+        function initAnimatedPlaceholder() {
+            const el = document.getElementById('artist-search');
+            if (!el) return;
+
+            const songs = [
+                "Midnight City...",
+                "Cyberpunk 2077 OST...",
+                "Blinding Lights...",
+                "Daft Punk...",
+                "Synthwave Mix 2026...",
+                "Lofi Study Beats..."
+            ];
+
+            let songIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function tick() {
+                const currentSong = songs[songIndex];
+
+                if (isDeleting) {
+                    el.placeholder = "Search for '" + currentSong.substring(0, charIndex - 1) + "'";
+                    charIndex--;
+                } else {
+                    el.placeholder = "Search for '" + currentSong.substring(0, charIndex + 1) + "'";
+                    charIndex++;
+                }
+
+                let typingSpeed = 100;
+                if (isDeleting) {
+                    typingSpeed /= 2; // erase faster
+                }
+
+                if (!isDeleting && charIndex === currentSong.length) {
+                    typingSpeed = 2000; // wait before erasing
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    songIndex = (songIndex + 1) % songs.length;
+                    typingSpeed = 500; // wait before typing next
+                }
+
+                // Only animate if the user hasn't typed anything
+                if (el.value === "") {
+                    setTimeout(tick, typingSpeed);
+                } else {
+                    // Pause if they type, check again later
+                    setTimeout(tick, 3000);
+                }
+            }
+
+            tick();
+        }
+
+        // --- Community Feed Logic ---
+        function generateCommunityPost() {
+            const feedContainer = document.getElementById('community-feed-container');
+            if (!feedContainer) return;
+
+            const usernames = ["DJ Spark", "Vibe Tribe", "Neon_Ninja", "CyberPulse", "Synth_Lord", "Echo_Valley", "Pixel_Dust", "Bassline", "Alpha_Wolf_08"];
+            const msgs = [
+                "Just dropped a new mix on my page! Check it out and let me know what you think. 🔥🎧",
+                "Who's going to the virtual concert tonight? It's going to be insane! 🚀 Let's meet up in the VIP lounge.",
+                "Anyone know the track playing right now? It's giving heavy matrix vibes. 🟢",
+                "Working on a new synthwave album. Dropping soon. Stay tuned! 🎹",
+                "This interface update is insane. It's like living in the grid. 👽",
+                "New lofi hip hop stream is live! Come chill with us. ☕",
+                "Throwback to the 2005 layout! But this one is definitely more futuristic. 😎",
+                "Searching for vocalists for a new electronic house project. DM me! 🎤",
+                "What's your favorite genre right now? Post below! 👇",
+                "System optimal. Node connected. Signal strong. 📡"
+            ];
+
+            const randomName = usernames[Math.floor(Math.random() * usernames.length)];
+            const randomMsg = msgs[Math.floor(Math.random() * msgs.length)];
+            const likes = Math.floor(Math.random() * 500) + 10;
+            const comments = Math.floor(Math.random() * 100);
+
+            const post = document.createElement('div');
+            // Animate it dropping in
+            post.className = 'glass border-[#39ff14]/20 p-8 rounded-3xl mb-8 hover:border-[#39ff14]/50 transition duration-300 transform scale-95 opacity-0';
+
+            post.innerHTML = `
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-full border-2 border-[#39ff14] shrink-0 overflow-hidden text-center bg-[#222]">
+                        <i class="fas fa-user-astronaut text-xl mt-3 text-[#39ff14]"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#39ff14]">${randomName}</h4>
+                        <span class="text-xs text-gray-400">Just now</span>
+                    </div>
+                </div>
+                <p class="text-gray-300 font-mono text-sm leading-relaxed">${randomMsg}</p>
+                <div class="mt-4 flex gap-4 text-sm text-[#39ff14]/70">
+                    <button class="hover:text-[#39ff14] transition"><i class="fas fa-heart mr-2"></i>${likes}</button>
+                    <button class="hover:text-[#39ff14] transition"><i class="fas fa-comment mr-2"></i>${comments}</button>
+                    <button class="hover:text-[#39ff14] transition"><i class="fas fa-share mr-2"></i>Share</button>
+                </div>
+            `;
+
+            // Insert at the top of the feed container, just beneath any potential anchor elements or at index 0 
+            feedContainer.insertBefore(post, feedContainer.firstChild);
+
+            // Trigger tailwind animation
+            setTimeout(() => {
+                post.classList.remove('scale-95', 'opacity-0');
+            }, 100);
+
+            // Limit total messages to not blow up memory
+            if (feedContainer.children.length > 30) {
+                feedContainer.removeChild(feedContainer.lastChild);
+            }
+        }
+
+
+        // --- Matrix & Audio Visualizer Logic ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        const visCanvas = document.getElementById('visualizer-canvas');
+        const visCtx = visCanvas.getContext('2d');
+
+        let width, height, visWidth, visHeight;
+        let columns = [];
+        const fontSize = 16;
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()';
+
+        // Butterfly system
+        const butterflies = [];
+        const numButterflies = 1;
+
+        class Butterfly {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 8 + 4;
+                this.speed = Math.random() * 1.5 + 0.5;
+                this.angle = Math.random() * Math.PI * 2;
+                this.flapSpeed = Math.random() * 0.2 + 0.1;
+                this.flapPhase = Math.random() * Math.PI * 2;
+                this.wander = Math.random() * 0.05 + 0.01;
+            }
+
+            update() {
+                // Move forward
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed;
+
+                // Wander sightly
+                this.angle += (Math.random() - 0.5) * this.wander;
+
+                // Update flap
+                this.flapPhase += this.flapSpeed;
+
+                // Keep on screen (Bounce off edges)
+                const margin = this.size * 2;
+                if (this.x < margin) {
+                    this.x = margin;
+                    this.angle = Math.PI - this.angle;
+                } else if (this.x > width - margin) {
+                    this.x = width - margin;
+                    this.angle = Math.PI - this.angle;
+                }
+
+                if (this.y < margin) {
+                    this.y = margin;
+                    this.angle = -this.angle;
+                } else if (this.y > height - margin) {
+                    this.y = height - margin;
+                    this.angle = -this.angle;
+                }
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle + Math.PI / 2); // point forward
+
+                const flap = Math.abs(Math.cos(this.flapPhase));
+
+                // Glowing stroke style for wings
+                ctx.strokeStyle = '#39ff14';
+                ctx.lineWidth = 1.5;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#39ff14';
+
+                // Body
+                ctx.beginPath();
+                ctx.moveTo(0, -this.size / 2);
+                ctx.lineTo(0, this.size / 2);
+                ctx.stroke();
+
+                // Left Wing
+                ctx.beginPath();
+                ctx.moveTo(0, -this.size / 3);
+                // Control points mapping a wing, scaled by 'flap' to simulate 3D rotation
+                ctx.bezierCurveTo(-this.size * flap * 1.5, -this.size, -this.size * flap * 2, this.size / 2, 0, this.size / 3);
+                ctx.stroke();
+
+                // Right Wing
+                ctx.beginPath();
+                ctx.moveTo(0, -this.size / 3);
+                ctx.bezierCurveTo(this.size * flap * 1.5, -this.size, this.size * flap * 2, this.size / 2, 0, this.size / 3);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+        // Initialize butterflies
+        for (let i = 0; i < numButterflies; i++) {
+            butterflies.push(new Butterfly());
+        }
+
+        // Audio state
+        let audioContext;
+        let analyser;
+        let audioSrc;
+        let isPlaying = false;
+        let currentVolume = 0.5;
+        let dataArray = new Uint8Array(0);
+
+        // Playlist
+        const tracks = [
+            { name: 'System Initialize (Cyber Matrix)', url: 'https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=cyber-city-114666.mp3' }, // synthwave
+            { name: 'Data Stream (Core)', url: 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_c89b78e5f1.mp3?filename=lifelike-126735.mp3' }, // intense electronic
+            { name: 'Neon Nights (Chillwave)', url: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf7f6.mp3?filename=lofi-study-112191.mp3' } // lofi
+        ];
+        let currentTrackIndex = 0;
+        const audioEl = new Audio();
+        audioEl.crossOrigin = "anonymous";
+        audioEl.volume = currentVolume;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            // Get full document height dynamically
+            height = canvas.height = Math.max(
+                document.body.scrollHeight,
+                document.documentElement.scrollHeight,
+                document.body.offsetHeight,
+                document.documentElement.offsetHeight,
+                document.body.clientHeight,
+                document.documentElement.clientHeight
+            );
+
+            visWidth = visCanvas.width = window.innerWidth;
+            visHeight = visCanvas.height = window.innerHeight;
+
+            const colCount = Math.floor(width / fontSize);
+            columns = [];
+            for (let i = 0; i < colCount; i++) {
+                columns[i] = Math.random() * height; // initial y positions
+            }
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        // Add a ResizeObserver to catch content changes that affect full page height
+        const resizeObserver = new ResizeObserver(() => {
+            resizeCanvas();
+        });
+        resizeObserver.observe(document.body);
+
+        function initVisualizerAndMatrix() {
+            resizeCanvas();
+            audioEl.src = tracks[currentTrackIndex].url;
+            updateTrackUI();
+
+            // Interaction needed to start audio context
+            document.body.addEventListener('click', initAudioContext, { once: true });
+
+            // Start animation loop
+            requestAnimationFrame(drawMatrixAndVisualizer);
+        }
+
+        function initAudioContext() {
+            if (audioContext) return;
+
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            analyser = audioContext.createAnalyser();
+
+            audioSrc = audioContext.createMediaElementSource(audioEl);
+            audioSrc.connect(analyser);
+            analyser.connect(audioContext.destination);
+
+            analyser.fftSize = 256;
+            const bufferLength = analyser.frequencyBinCount;
+            dataArray = new Uint8Array(bufferLength);
+
+            toggleMute(); // Auto-start playback on first interaction
+        }
+
+        function drawMatrixAndVisualizer() {
+            // Semi-transparent black to create trailing effect for matrix
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.1)';
+            ctx.fillRect(0, 0, width, height);
+
+            // Clear visualizer completely for sharp equalizer bars
+            visCtx.clearRect(0, 0, visWidth, visHeight);
+
+            // Draw Audio Visualizer (Background waves)
+            if (analyser && isPlaying) {
+                analyser.getByteFrequencyData(dataArray);
+
+                const barWidth = (visWidth / dataArray.length) * 2;
+                let x = 0;
+
+                for (let i = 0; i < dataArray.length; i++) {
+                    const barHeight = (dataArray[i] / 255) * (visHeight / 2);
+
+                    // Neon green gradients for bars
+                    const r = 57;
+                    const g = Math.min(255, dataArray[i] + 50);
+                    const b = 20;
+
+                    visCtx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.2)`;
+
+                    // Mirror visualizer (bottom and top)
+                    visCtx.fillRect(x, visHeight - barHeight, barWidth, barHeight);
+
+                    x += barWidth + 1;
+                }
+            }
+
+            // Draw Matrix Characters
+            ctx.fillStyle = '#39ff14';
+            ctx.font = `${fontSize}px monospace`;
+            ctx.shadowBlur = 5;
+            ctx.shadowColor = '#39ff14';
+
+            // Add slight random erratic glow based on audio optionally
+            let audioBoost = 0;
+            if (analyser && isPlaying) {
+                audioBoost = (dataArray[10] || 0) / 255;
+            }
+
+            for (let i = 0; i < columns.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                const x = i * fontSize;
+                const y = columns[i];
+
+                // Random glow intensity
+                ctx.globalAlpha = Math.random() * 0.5 + 0.1 + (audioBoost * 0.4);
+
+                ctx.fillText(text, x, y);
+
+                // Reset drop based on random chance or if off screen
+                if (y > height && Math.random() > 0.975) {
+                    columns[i] = 0;
+                }
+
+                // Speed depends slightly on audio intensity
+                columns[i] += fontSize + (audioBoost * 5);
+            }
+
+            // Draw Butterflies
+            ctx.globalAlpha = 1.0;
+            for (let i = 0; i < butterflies.length; i++) {
+                butterflies[i].update();
+                butterflies[i].draw(ctx);
+            }
+
+            // Reset state
+            ctx.globalAlpha = 1.0;
+            ctx.shadowBlur = 0;
+
+            requestAnimationFrame(drawMatrixAndVisualizer);
+        }
+
+        // --- Audio Controls ---
+        function toggleMute() {
+            if (!audioContext) initAudioContext();
+
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            if (isPlaying) {
+                audioEl.pause();
+                document.getElementById('mute-btn').innerHTML = '<i class="fas fa-volume-mute"></i>';
+                document.getElementById('music-pulse').classList.remove('animate-pulse');
+            } else {
+                audioEl.play().catch(e => console.log('Autoplay blocked', e));
+                document.getElementById('mute-btn').innerHTML = '<i class="fas fa-volume-up"></i>';
+                document.getElementById('music-pulse').classList.add('animate-pulse');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function changeVolume(delta) {
+            currentVolume = Math.max(0, Math.min(1, currentVolume + delta));
+            audioEl.volume = currentVolume;
+            document.getElementById('volume-bar').style.width = `${currentVolume * 100}%`;
+
+            if (currentVolume === 0) {
+                document.getElementById('mute-btn').innerHTML = '<i class="fas fa-volume-mute"></i>';
+            } else if (isPlaying) {
+                document.getElementById('mute-btn').innerHTML = '<i class="fas fa-volume-up"></i>';
+            }
+        }
+
+        // --- Theme Engine ---
+        function changeTheme(hueDegree) {
+            document.documentElement.style.setProperty('--theme-hue', `${hueDegree}deg`);
+        }
+
+        function nextTrack() {
+            currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+            audioEl.src = tracks[currentTrackIndex].url;
+            updateTrackUI();
+            if (isPlaying) {
+                audioEl.play().catch(e => { });
+            }
+        }
+
+        function updateTrackUI() {
+            const parts = tracks[currentTrackIndex].name.split(' (');
+            document.getElementById('current-track-name').innerText = parts[0];
+            if (parts[1]) {
+                document.querySelector('#current-track-name + p').innerText = parts[1].replace(')', '') + ' .mp3';
+            }
+        }
+
+        // Infinite Artist Generator
+        function generateDynamicArtists(query, count) {
+            const themes = ["blue", "purple", "pink"];
+            const prefixes = ["DJ", "Lil", "The", "Project", "Sonic", "Neon", "Cyber", "Cloud", "Bass", "Rhythm", "Luna", "Echo", "Astral", "Rebel"];
+            const suffixes = ["Wave", "Boy", "Girl", "Cloud", "Beats", "Syndicate", "Vibes", "Sound", "Machine", "Collective", "Dream", "Vanguard", "X"];
+            const genres = ["Electronic / Synth", "Lofi Hip Hop", "Alternative Rock", "Deep House", "Future Bass", "Acoustic Folk", "Indie Pop", "Trance", "Nu Disco", "Techno", "R&B / Soul", "Symphonic", "Hyperpop", "Ambient"];
+
+            const results = [];
+            const safeQuery = query.trim() || "artist";
+            const capitalizedQuery = safeQuery.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+            for (let i = 0; i < count; i++) {
+                const mixType = Math.floor(Math.random() * 3);
+                let fakeName = "";
+                let fakeGenre = "";
+
+                if (mixType === 0) {
+                    // Query looks like a name prefix
+                    const namePrefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+                    fakeName = `${namePrefix} ${capitalizedQuery}`;
+                    fakeGenre = genres[Math.floor(Math.random() * genres.length)];
+                } else if (mixType === 1) {
+                    // Query looks like a name suffix
+                    const nameSuffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+                    fakeName = `${capitalizedQuery} ${nameSuffix}`;
+                    fakeGenre = genres[Math.floor(Math.random() * genres.length)];
+                } else {
+                    // Query looks like a genre
+                    fakeName = `${prefixes[Math.floor(Math.random() * prefixes.length)]} ${suffixes[Math.floor(Math.random() * suffixes.length)]}`;
+                    fakeGenre = `${capitalizedQuery} Fusion`;
+                }
+
+                const theme = themes[Math.floor(Math.random() * themes.length)];
+                const seed = encodeURIComponent(fakeName.replace(/\s/g, '').toLowerCase() + i);
+                const imgSrc = `https://picsum.photos/seed/${seed}/800/800`;
+
+                results.push({
+                    name: fakeName,
+                    genre: fakeGenre,
+                    img: imgSrc,
+                    trending: false,
+                    theme: theme
+                });
+            }
+            return results;
+        }
+
+        // Artist Search Logic
+        function filterArtists() {
+            const searchInput = document.getElementById('artist-search').value.toLowerCase();
+            const title = document.getElementById('discover-section-title');
+            const subtitle = document.getElementById('discover-section-subtitle');
+
+            if (searchInput.trim() === '') {
+                title.innerText = 'TRENDING ARTISTS';
+                subtitle.innerText = 'Updated every 15 minutes';
+                renderArtists(allArtists.filter(a => a.trending));
+            } else {
+                title.innerText = 'SEARCH RESULTS';
+                subtitle.innerText = 'Found matching artists & genres';
+
+                // 1. Find exact matches in real database
+                const filtered = allArtists.filter(artist =>
+                    artist.name.toLowerCase().includes(searchInput) ||
+                    artist.genre.toLowerCase().includes(searchInput)
+                );
+
+                // 2. Simulate infinite results
+                // Generate enough to fill at least a 3x3 grid (9 results), plus the real ones
+                const generatedCount = Math.max(9, 12 - filtered.length);
+                const results = [...filtered, ...generateDynamicArtists(searchInput, generatedCount)];
+
+                renderArtists(results);
+            }
+        }
+
+        function shareProfile() {
+            // Check if Web Share API is supported
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Alex Dreamer on MySpace Modern',
+                    text: 'Check out this profile on MySpace Modern!',
+                    url: window.location.href,
+                })
+                    .catch(console.error);
+            } else {
+                // Fallback: Copy to clipboard
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    showToast('Profile link copied to clipboard!');
+                });
+            }
+        }
+
+        function showToast(message) {
+            let toastContainer = document.getElementById('toast-container');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toast-container';
+                toastContainer.className = 'fixed bottom-5 right-5 z-[110] flex flex-col gap-2';
+                document.body.appendChild(toastContainer);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'glass bg-[#111] border-l-4 border-pink-500 text-white px-6 py-4 rounded-xl shadow-2xl transform transition-all duration-300 translate-y-10 opacity-0 flex items-center gap-3';
+            toast.innerHTML = `<i class="fas fa-check-circle text-pink-500"></i> <p class="font-medium">${message}</p>`;
+
+            toastContainer.appendChild(toast);
+
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+
+            // Remove after 3s
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

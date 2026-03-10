@@ -1,0 +1,32 @@
+/* global font and background */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #000;
+}
+/* glass panel style reused */
+.glass {
+    backdrop-filter: blur(8px);
+    background: rgba(15,15,15,0.6);
+}
+/* neon glow buttons */
+.glow-btn {
+    background: #ff007c;
+    color: #fff;
+    box-shadow: 0 0 10px #ff007c, 0 0 20px #ff007c;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.glow-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #ff007c, 0 0 40px #ff007c;
+}
+.glow-outline {
+    border: 2px solid #ff007c;
+    color: #ff007c;
+    box-shadow: 0 0 10px #ff007c;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.glow-outline:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #ff007c;
+    background: rgba(255,0,124,0.1);
+}
